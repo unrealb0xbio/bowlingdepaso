@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Trimestral - Bowling de Paso</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos base para la animación manejada por JS */
+        .card-animate {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .card-animate.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <div class="min-h-screen p-3 sm:p-4 md:p-8 max-w-7xl mx-auto">
+        
+        <!-- HEADER WITH LOGO -->
+        <header class="mb-6 md:mb-8 bg-gradient-to-r from-indigo-900 to-slate-900 rounded-2xl md:rounded-3xl p-6 md:p-8 text-white shadow-lg relative overflow-hidden flex flex-col-reverse md:flex-row items-center justify-between gap-6 card-animate">
+            <div class="absolute top-0 right-0 opacity-5 transform translate-x-1/4 -translate-y-1/4 pointer-events-none">
+                <i class="fa-solid fa-trophy text-[300px]"></i>
+            </div>
+            
+            <div class="relative z-10 text-center md:text-left flex-1 w-full">
+                <p class="text-indigo-200 font-semibold tracking-wider text-xs sm:text-sm mb-2 uppercase">Resumen Ejecutivo</p>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 leading-tight">Resultados y <br class="hidden sm:block md:hidden"/>Plan de Acción</h1>
+                <p class="text-indigo-100 text-sm sm:text-lg flex items-center justify-center md:justify-start gap-2 bg-white/10 md:bg-transparent w-max mx-auto md:mx-0 px-3 py-1.5 md:p-0 rounded-full">
+                    <i class="fa-regular fa-clock"></i> 6 de febrero al 6 de mayo
+                </p>
+            </div>
+
+            <div class="relative z-10 bg-white rounded-full p-1.5 shadow-2xl flex-shrink-0 w-28 h-28 sm:w-32 sm:h-32 md:w-40 md:h-40 flex items-center justify-center overflow-hidden border-4 border-indigo-500/30">
+                
+                <!-- 👇 AQUÍ DEBES COLOCAR LA IMAGEN DE TU LOGO 👇 -->
+                <!-- El atributo 'src' es el que indica qué imagen cargar. 
+                     Si tu imagen se llama distinto o está en otra carpeta, cámbialo aquí. -->
+                <img 
+                    src="logo2.png" 
+                    alt="Bowling de Paso Logo" 
+                    class="w-full h-full object-cover rounded-full"
+                    onerror="this.src='https://placehold.co/160x160/1e1b4b/ffffff?text=Logo'"
+                />
+                <!-- 👆 ========================================= 👆 -->
+
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8 md:mb-12">
+            
+            <!-- 1. RESULTADOS GENERALES -->
+            <div class="bg-gradient-to-br from-white to-indigo-50 rounded-2xl shadow-sm border border-slate-100 p-4 sm:p-6 lg:col-span-2 card-animate">
+                <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 flex items-center gap-2 text-indigo-900">
+                    <i class="fa-solid fa-bullseye text-indigo-500"></i> Alcance y Visualizaciones
+                </h2>
+                
+                <!-- Fixed Structure for Large Numbers to prevent overflow -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 lg:gap-6 mb-4 sm:mb-6">
+                    <div class="bg-white p-4 sm:p-5 rounded-xl shadow-sm border border-indigo-100 flex flex-col justify-between">
+                        <div class="flex items-center gap-3 mb-2 sm:mb-3">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-indigo-100 rounded-lg text-indigo-600 shrink-0 flex items-center justify-center">
+                                <i class="fa-regular fa-eye text-xl"></i>
+                            </div>
+                            <p class="text-xs sm:text-sm font-semibold text-slate-600 leading-tight">Visualizaciones Totales</p>
+                        </div>
+                        <p class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-800 tracking-tight">286.980</p>
+                    </div>
+                    
+                    <div class="bg-white p-4 sm:p-5 rounded-xl shadow-sm border border-indigo-100 flex flex-col justify-between">
+                        <div class="flex items-center gap-3 mb-2 sm:mb-3">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-purple-100 rounded-lg text-purple-600 shrink-0 flex items-center justify-center">
+                                <i class="fa-solid fa-users text-xl"></i>
+                            </div>
+                            <p class="text-xs sm:text-sm font-semibold text-slate-600 leading-tight">Espectadores Alcanzados</p>
+                        </div>
+                        <p class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-800 tracking-tight">27.389</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-4 sm:p-5 rounded-xl border border-indigo-100">
+                    <p class="text-[11px] sm:text-xs font-semibold text-slate-600 mb-2 sm:mb-3 uppercase tracking-wider">Origen de visualizaciones</p>
+                    <div class="flex h-5 sm:h-6 rounded-full overflow-hidden mb-2">
+                        <div class="bg-indigo-500 flex items-center justify-center text-[10px] sm:text-xs text-white font-bold whitespace-nowrap px-1" style="width: 53.2%;">53.2% Seguidores</div>
+                        <div class="bg-amber-400 flex items-center justify-center text-[10px] sm:text-xs text-white font-bold whitespace-nowrap px-1" style="width: 46.8%;">46.8% No Seguidores</div>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-indigo-700 font-medium mt-2 bg-indigo-50 p-2 rounded text-center leading-relaxed">
+                        El contenido está logrando salir de la comunidad actual y llegar a nuevas personas (potencial local).
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. CRECIMIENTO DE COMUNIDAD -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 sm:p-6 card-animate">
+                <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 flex items-center gap-2 text-indigo-900">
+                    <i class="fa-solid fa-user-plus text-green-500"></i> Comunidad
+                </h2>
+                <div class="text-center mb-5 sm:mb-6">
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium uppercase tracking-wide">Seguidores Actuales</p>
+                    <h3 class="text-4xl sm:text-4xl lg:text-5xl font-black text-slate-800 my-1 sm:my-2 tracking-tight">23.295</h3>
+                    <span class="inline-flex items-center gap-1 bg-green-100 text-green-700 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-arrow-trend-up"></i> +2.7%
+                    </span>
+                </div>
+                
+                <div class="space-y-2.5 sm:space-y-3 bg-slate-50 p-3 sm:p-4 rounded-xl">
+                    <div class="flex justify-between items-center text-xs sm:text-sm">
+                        <span class="text-slate-600">Nuevos seguidores</span>
+                        <span class="font-bold text-green-600 flex items-center"><i class="fa-solid fa-arrow-up-right-dots mr-1"></i> 1.104</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs sm:text-sm">
+                        <span class="text-slate-600">Dejaron de seguir</span>
+                        <span class="font-bold text-red-500 flex items-center"><i class="fa-solid fa-arrow-down mr-1"></i> 488</span>
+                    </div>
+                    <div class="pt-2 border-t border-slate-200 flex justify-between items-center">
+                        <span class="font-semibold text-slate-800 text-sm">Balance final</span>
+                        <span class="font-black text-indigo-600 text-base sm:text-lg">+616</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. INTENCIÓN COMERCIAL -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 sm:p-6 card-animate">
+                <h2 class="text-lg sm:text-xl font-bold mb-4 flex items-center gap-2 text-indigo-900">
+                    <i class="fa-solid fa-arrow-pointer text-blue-500"></i> Intención Comercial
+                </h2>
+                <div class="mb-4">
+                    <p class="text-3xl font-black text-slate-800 tracking-tight">14.044</p>
+                    <p class="text-xs sm:text-sm text-slate-500">Acciones totales en el perfil</p>
+                </div>
+                <div class="space-y-3 sm:space-y-4">
+                    <div class="bg-slate-50 p-3 rounded-lg flex items-center justify-between">
+                        <span class="font-medium text-slate-700 text-sm">Visitas al perfil</span>
+                        <p class="text-xl sm:text-2xl font-bold text-indigo-600">11.017</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-lg flex items-center justify-between">
+                        <span class="font-medium text-slate-700 text-sm">Clics enlace ext.</span>
+                        <p class="text-xl sm:text-2xl font-bold text-indigo-600">2.875</p>
+                    </div>
+                </div>
+                <div class="mt-4 p-2 sm:p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                    <p class="text-[11px] sm:text-xs text-blue-800 font-medium leading-relaxed">
+                        Hay intención real. Muchas personas ingresan y avanzan hacia los canales de contacto o reserva.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4. INTERACCIONES -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 sm:p-6 lg:col-span-2 card-animate">
+                <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 flex items-center gap-2 text-indigo-900">
+                    <i class="fa-solid fa-heart text-pink-500"></i> Interacciones: 4.719
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-500 mb-3 sm:mb-4 uppercase tracking-wide">Dominio del formato Reel</p>
+                        
+                        <!-- Progress Bars HTML -->
+                        <div class="mb-3">
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <span class="font-medium text-slate-700">Reels</span>
+                                <span class="text-slate-500">78.7%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div class="h-2.5 rounded-full bg-pink-500" style="width: 78.7%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <span class="font-medium text-slate-700">Historias</span>
+                                <span class="text-slate-500">16.2%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div class="h-2.5 rounded-full bg-orange-400" style="width: 16.2%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <span class="font-medium text-slate-700">Publicaciones</span>
+                                <span class="text-slate-500">5.1%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div class="h-2.5 rounded-full bg-blue-400" style="width: 5.1%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-500 mb-3 sm:mb-4 uppercase tracking-wide">Acciones en Reels</p>
+                        <div class="grid grid-cols-2 gap-2 sm:gap-3 mb-3">
+                            <div class="bg-slate-50 p-2 sm:p-3 rounded-lg border border-slate-100">
+                                <i class="fa-solid fa-heart text-red-500 mb-2 block"></i>
+                                <p class="text-base sm:text-lg font-bold text-slate-800">2.441</p>
+                                <p class="text-[10px] sm:text-xs text-slate-500">Me Gusta</p>
+                            </div>
+                            <div class="bg-indigo-50 p-2 sm:p-3 rounded-lg border border-indigo-200 shadow-sm relative overflow-hidden">
+                                <div class="absolute right-0 top-0 opacity-10 transform translate-x-2 -translate-y-2 text-4xl">
+                                    <i class="fa-solid fa-share-nodes"></i>
+                                </div>
+                                <i class="fa-solid fa-share-nodes text-indigo-600 mb-2 relative z-10 block"></i>
+                                <p class="text-base sm:text-lg font-bold text-indigo-900 relative z-10">642</p>
+                                <p class="text-[10px] sm:text-xs text-indigo-800 font-bold relative z-10">Compartidos</p>
+                            </div>
+                            <div class="bg-slate-50 p-2 sm:p-3 rounded-lg border border-slate-100">
+                                <i class="fa-regular fa-comment text-blue-500 mb-2 block"></i>
+                                <p class="text-base sm:text-lg font-bold text-slate-800">292</p>
+                                <p class="text-[10px] sm:text-xs text-slate-500">Comentarios</p>
+                            </div>
+                            <div class="bg-slate-50 p-2 sm:p-3 rounded-lg border border-slate-100">
+                                <i class="fa-regular fa-bookmark text-amber-500 mb-2 block"></i>
+                                <p class="text-base sm:text-lg font-bold text-slate-800">238</p>
+                                <p class="text-[10px] sm:text-xs text-slate-500">Guardados</p>
+                            </div>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-indigo-700 font-medium mt-2 sm:mt-3 text-center leading-relaxed">
+                            Fuerte potencial de viralización local: se comparte por identificación social.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. PERFIL DEL PÚBLICO -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 sm:p-6 md:row-span-2 card-animate">
+                <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 flex items-center gap-2 text-indigo-900">
+                    <i class="fa-solid fa-location-dot text-orange-500"></i> Perfil Demográfico
+                </h2>
+                
+                <div class="mb-5 sm:mb-6">
+                    <h3 class="text-xs sm:text-sm font-semibold text-slate-500 uppercase flex items-center gap-1 mb-2">
+                        Ubicación
+                    </h3>
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-bold text-slate-800 text-sm">Mar del Plata</span>
+                        <span class="font-bold text-indigo-600 text-sm">74.4%</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-500 mb-2">Buenos Aires (2.5%) | Batán (1.9%)</p>
+                    <p class="text-[11px] sm:text-xs bg-orange-50 text-orange-800 p-2 rounded leading-relaxed">
+                        Presencia local muy fuerte. Audiencia ideal para un negocio físico de cercanía.
+                    </p>
+                </div>
+
+                <div class="mb-5 sm:mb-6">
+                    <h3 class="text-xs sm:text-sm font-semibold text-slate-500 uppercase mb-2">Género</h3>
+                    <div class="flex gap-1 h-5 sm:h-6 rounded-full overflow-hidden mb-2">
+                        <div class="bg-pink-400 flex items-center justify-center text-white text-[10px] sm:text-xs font-bold whitespace-nowrap px-1" style="width: 70.8%;">Mujeres 70.8%</div>
+                        <div class="bg-blue-400 flex items-center justify-center text-white text-[10px] sm:text-xs font-bold" style="width: 29.2%;">29.2%</div>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-600 mt-2 leading-relaxed">
+                        Conecta con quienes toman decisiones familiares (madres, parejas, amigas).
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-xs sm:text-sm font-semibold text-slate-500 uppercase mb-2">Edad principal</h3>
+                    <div class="mb-3">
+                        <div class="flex justify-between text-xs sm:text-sm mb-1">
+                            <span class="font-medium text-slate-700">35-44 años</span><span class="text-slate-500">35.5%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5">
+                            <div class="h-2.5 rounded-full bg-indigo-500" style="width: 35.5%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="flex justify-between text-xs sm:text-sm mb-1">
+                            <span class="font-medium text-slate-700">25-34 años</span><span class="text-slate-500">27.0%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5">
+                            <div class="h-2.5 rounded-full bg-indigo-400" style="width: 27.0%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="flex justify-between text-xs sm:text-sm mb-1">
+                            <span class="font-medium text-slate-700">45-54 años</span><span class="text-slate-500">22.7%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5">
+                            <div class="h-2.5 rounded-full bg-indigo-300" style="width: 22.7%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. TOP CONTENIDOS -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 sm:p-6 card-animate">
+                <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 flex items-center gap-2 text-indigo-900">
+                    <i class="fa-solid fa-medal text-amber-500"></i> Contenido Fuerte
+                </h2>
+                <div class="space-y-2 sm:space-y-3 mb-4">
+                    <div class="flex justify-between items-center p-2.5 sm:p-3 bg-amber-50 rounded-lg">
+                        <span class="font-bold text-slate-800 text-sm">11 de abril</span>
+                        <span class="font-black text-amber-600 text-sm">49K vistas</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2.5 sm:p-3 bg-slate-50 rounded-lg border border-slate-100">
+                        <span class="font-medium text-slate-800 text-sm">26 de abril</span>
+                        <span class="font-bold text-slate-700 text-sm">35K vistas</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2.5 sm:p-3 bg-slate-50 rounded-lg border border-slate-100">
+                        <span class="font-medium text-slate-800 text-sm">3 de marzo</span>
+                        <span class="font-bold text-slate-700 text-sm">13K vistas</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2.5 sm:p-3 bg-slate-50 rounded-lg border border-slate-100">
+                        <span class="font-medium text-slate-800 text-sm">20 de abril</span>
+                        <span class="font-bold text-slate-700 text-sm">11K vistas</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2.5 sm:p-3 bg-slate-50 rounded-lg border border-slate-100">
+                        <span class="font-medium text-slate-800 text-[11px] sm:text-sm">26 de abril (Interacciones)</span>
+                        <span class="font-bold text-pink-600 text-[11px] sm:text-sm flex items-center gap-1"><i class="fa-solid fa-heart"></i> 750 Likes</span>
+                    </div>
+                </div>
+                
+                <div class="p-3 sm:p-4 bg-indigo-50 rounded-xl border border-indigo-100 mt-4">
+                    <p class="text-xs sm:text-sm font-bold text-indigo-900 mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-users text-indigo-600"></i> El Poder de Colaborar
+                    </p>
+                    <p class="text-[11px] sm:text-xs text-indigo-800 font-medium leading-relaxed">
+                        Los dos reels principales (49K y 35K) fueron colaboraciones. Son clave para llegar a nuevas audiencias locales activas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 7. HORARIOS -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 sm:p-6 card-animate">
+                <h2 class="text-lg sm:text-xl font-bold mb-4 sm:mb-6 flex items-center gap-2 text-indigo-900">
+                    <i class="fa-regular fa-clock text-teal-500"></i> Agenda Ideal
+                </h2>
+                <div class="space-y-3 sm:space-y-4">
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-700 mb-1.5 sm:mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-video text-pink-500"></i> Publicar Reels
+                        </p>
+                        <div class="bg-slate-100 p-2 rounded-lg text-center font-bold text-slate-800 text-sm">
+                            18:00 a 21:00 hs
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-700 mb-1.5 sm:mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-mobile-screen text-orange-500"></i> Subir Historias
+                        </p>
+                        <div class="bg-slate-100 p-2 rounded-lg text-center font-bold text-slate-800 text-sm">
+                            12:00 a 18:00 hs
+                        </div>
+                        <p class="text-[10px] sm:text-xs text-slate-500 text-center mt-1">Con refuerzos nocturnos en días fuertes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: SUGERENCIAS ESTRATÉGICAS -->
+        <div class="mb-8 md:mb-12">
+            <div class="text-center mb-6 sm:mb-8 px-2 card-animate">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 flex items-center justify-center gap-2 sm:gap-3">
+                    <i class="fa-solid fa-bullseye text-indigo-600"></i> Sugerencias Estratégicas
+                </h2>
+                <p class="text-slate-600 mt-2 max-w-3xl mx-auto text-sm sm:text-lg leading-relaxed">
+                    El próximo paso es ordenar la estrategia para que el contenido no solo genere visualizaciones, sino también <strong class="text-indigo-600">consultas, reservas y recordación.</strong>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                
+                <!-- Rec 1 -->
+                <div class="bg-white border-l-4 border-pink-500 rounded-r-xl shadow-sm p-4 sm:p-5 h-full card-animate">
+                    <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 mb-4">
+                        <div class="p-2.5 sm:p-3 rounded-lg flex-shrink-0 bg-pink-100 text-pink-500 text-xl">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base sm:text-lg leading-tight mt-1 sm:mt-0">1. Continuar con reels humanos</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed">Mantener la línea basada en situaciones reales, sociales y divertidas dentro del bowling.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-pink-500"></i> <span class="leading-tight">Tipos de jugadores (el competitivo, el que festeja).</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-pink-500"></i> <span class="leading-tight">Madres organizando cumples sin estrés.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-pink-500"></i> <span class="leading-tight">Grupos de amigos o familias pasando la tarde.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Rec 2 -->
+                <div class="bg-white border-l-4 border-emerald-500 rounded-r-xl shadow-sm p-4 sm:p-5 h-full card-animate">
+                    <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 mb-4">
+                        <div class="p-2.5 sm:p-3 rounded-lg flex-shrink-0 bg-emerald-100 text-emerald-600 text-xl">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base sm:text-lg leading-tight mt-1 sm:mt-0">2. Salida comercial para cada reel</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed">El objetivo es transformar los reels virales en movimiento comercial. Cerrar siempre con un CTA claro.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-emerald-500"></i> <span class="leading-tight">“Reservá tu cumple” o “Consultá disponibilidad”.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-emerald-500"></i> <span class="leading-tight">“Mandanos CUMPLE y te pasamos la info”.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-emerald-500"></i> <span class="leading-tight">“Etiquetá a tu grupo para este finde”.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Rec 3 -->
+                <div class="bg-white border-l-4 border-amber-500 rounded-r-xl shadow-sm p-4 sm:p-5 h-full card-animate">
+                    <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 mb-4">
+                        <div class="p-2.5 sm:p-3 rounded-lg flex-shrink-0 bg-amber-100 text-amber-600 text-xl">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base sm:text-lg leading-tight mt-1 sm:mt-0">3. Reforzar beneficio de cumpleaños</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed">No solo decir 'hacemos cumpleaños', sino mostrar el problema resuelto: 'Festejá sin complicarte'.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-amber-500"></i> <span class="leading-tight">No ensuciar la casa ni organizar todo solo.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-amber-500"></i> <span class="leading-tight">Tener juegos, comida y espacio en un solo lugar.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-amber-500"></i> <span class="leading-tight">Lograr que los adultos también disfruten.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Rec 4 -->
+                <div class="bg-white border-l-4 border-purple-500 rounded-r-xl shadow-sm p-4 sm:p-5 h-full card-animate">
+                    <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 mb-4">
+                        <div class="p-2.5 sm:p-3 rounded-lg flex-shrink-0 bg-purple-100 text-purple-600 text-xl">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base sm:text-lg leading-tight mt-1 sm:mt-0">4. Colaboraciones mensuales</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed">Aprovechar el impacto comprobado de las cuentas locales para sumar nuevas audiencias reales.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-purple-500"></i> <span class="leading-tight">1 o 2 colaboraciones por mes.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-purple-500"></i> <span class="leading-tight">Cuentas de planes en Mar del Plata o creadores.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-purple-500"></i> <span class="leading-tight">Priorizar interacción sobre cantidad de seguidores.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Rec 5 -->
+                <div class="bg-white border-l-4 border-orange-500 rounded-r-xl shadow-sm p-4 sm:p-5 h-full card-animate">
+                    <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 mb-4">
+                        <div class="p-2.5 sm:p-3 rounded-lg flex-shrink-0 bg-orange-100 text-orange-600 text-xl">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base sm:text-lg leading-tight mt-1 sm:mt-0">5. Historias diarias con intención</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed">Deben generar conversación y acción, no solo mostrar el lugar estático.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-orange-500"></i> <span class="leading-tight">Encuestas interactivas: “¿Pool o bowling?”.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-orange-500"></i> <span class="leading-tight">Mostrar disponibilidad para el fin de semana.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-orange-500"></i> <span class="leading-tight">Repostear clientes y responder dudas.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Rec 6 -->
+                <div class="bg-white border-l-4 border-blue-500 rounded-r-xl shadow-sm p-4 sm:p-5 h-full card-animate">
+                    <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 mb-4">
+                        <div class="p-2.5 sm:p-3 rounded-lg flex-shrink-0 bg-blue-100 text-blue-600 text-xl">
+                            <i class="fa-regular fa-comments"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base sm:text-lg leading-tight mt-1 sm:mt-0">6. Gestión activa de comunidad</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed">El contenido atrae, la conversación convierte. La atención humana cierra ventas.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-blue-500"></i> <span class="leading-tight">No depender solo de la respuesta automática.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-blue-500"></i> <span class="leading-tight">Revisar la bandeja tarde/noche (horario pico).</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-blue-500"></i> <span class="leading-tight">Hacer seguimiento a interesados en cumpleaños.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Rec 7 -->
+                <div class="bg-white border-l-4 border-indigo-600 rounded-r-xl shadow-sm p-4 sm:p-5 h-full card-animate">
+                    <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 mb-4">
+                        <div class="p-2.5 sm:p-3 rounded-lg flex-shrink-0 bg-indigo-100 text-indigo-600 text-xl">
+                            <i class="fa-brands fa-facebook"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base sm:text-lg leading-tight mt-1 sm:mt-0">7. Reactivar Facebook</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed">Instagram da visibilidad; Facebook es clave para el público adulto (+50) que toma decisiones familiares.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-indigo-600"></i> <span class="leading-tight">Subir fotos reales de familias y cumpleaños.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-indigo-600"></i> <span class="leading-tight">Información clara de reservas y ubicación.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-indigo-600"></i> <span class="leading-tight">Tono directo para madres/abuelas.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Rec 8 -->
+                <div class="bg-white border-l-4 border-teal-500 rounded-r-xl shadow-sm p-4 sm:p-5 h-full card-animate">
+                    <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 mb-4">
+                        <div class="p-2.5 sm:p-3 rounded-lg flex-shrink-0 bg-teal-100 text-teal-600 text-xl">
+                            <i class="fa-solid fa-arrow-pointer"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base sm:text-lg leading-tight mt-1 sm:mt-0">8. Optimizar recorrido de reserva</h3>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed">El camino (Reel → perfil → mensaje → reserva) debe ser sin fricciones.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-teal-500"></i> <span class="leading-tight">Bio clara y botón de contacto actualizado.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-teal-500"></i> <span class="leading-tight">Historias destacadas clave al día.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                            <i class="fa-regular fa-circle-check mt-0.5 flex-shrink-0 text-teal-500"></i> <span class="leading-tight">Respuestas rápidas configuradas y seguimiento.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CONCLUSIÓN GENERAL -->
+        <div class="bg-slate-900 rounded-2xl md:rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden card-animate">
+            <div class="absolute right-0 bottom-0 opacity-10 transform translate-x-10 translate-y-10 pointer-events-none">
+                <i class="fa-regular fa-lightbulb text-[200px] md:text-[250px]"></i>
+            </div>
+            <div class="relative z-10 flex flex-col lg:flex-row items-start gap-6 lg:gap-8">
+                <div class="lg:w-1/3 pt-2">
+                    <h2 class="text-2xl sm:text-3xl font-black mb-2 flex items-center gap-3 text-yellow-400">
+                        <i class="fa-regular fa-lightbulb shrink-0"></i> Conclusión Final
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mt-4">
+                        La cuenta ya tiene alcance local y movimiento orgánico. Ahora el desafío es netamente comercial.
+                    </p>
+                </div>
+                <div class="lg:w-2/3 space-y-4 sm:space-y-6">
+                    
+                    <div class="bg-white/10 p-4 sm:p-5 rounded-xl sm:rounded-2xl border border-white/20">
+                        <h3 class="text-lg sm:text-xl font-bold text-blue-300 mb-2">Crecimiento Orgánico:</h3>
+                        <p class="text-sm sm:text-base font-light leading-relaxed">
+                            Para alcance e interacciones, el contenido que funciona es el <strong class="text-white font-bold bg-blue-500/30 px-1.5 py-0.5 rounded">espontáneo, auténtico y humano</strong>. La gente no comparte anuncios; comparte algo que la representa.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/5 p-4 sm:p-5 rounded-xl sm:rounded-2xl border border-white/10">
+                        <h3 class="text-lg sm:text-xl font-bold text-amber-300 mb-2">Contenido Institucional:</h3>
+                        <p class="text-sm sm:text-base font-light text-slate-300 leading-relaxed">
+                            El contenido estático, de venta dura o promociones directas, necesita de <strong class="text-amber-400 font-bold bg-amber-900/30 px-1.5 py-0.5 rounded">PUBLICIDAD</strong> (pauta) para tener impacto real. Orgánicamente rinden mucho menos.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-4 sm:mt-6 border-l-4 border-indigo-500 pl-3 sm:pl-4 py-2">
+                        <p class="text-base sm:text-lg font-medium text-indigo-200 leading-relaxed">
+                            El enfoque ideal: <strong class="text-white">1. Sostener alcance con Reels humanos. 2. Generar consultas con Historias/Facebook. 3. Convertir ventas con atención al cliente rápida.</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Observer para que las tarjetas aparezcan suavemente al hacer scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Agrega la clase que desencadena la animación de CSS
+                        entry.target.classList.add('show');
+                        // Deja de observar el elemento una vez que ya apareció
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Seleccionar todas las tarjetas que queremos animar
+            const cards = document.querySelectorAll('.card-animate');
+            cards.forEach(card => observer.observe(card));
+        });
+    </script>
+</body>
+</html>
